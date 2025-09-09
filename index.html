@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>task-3 portfolio</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <!-- cdn -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+        integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1d2b64, #f8cdda);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        nav a {
+            color: #fff;
+            margin: 20px;
+            padding: 30px 20;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            font-size: medium;
+        }
+
+        nav a:hover {
+            color: #f087a7;
+        }
+
+        /* Hero Section */
+        #hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #hero h2 {
+            font-size: 60px;
+            margin-bottom: 15px;
+        }
+
+        .typing {
+            font-size: 30px;
+            color: #dd7494;
+            font-weight: bold;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            background: #f8cdda;
+            color: #1d2b64;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ee9292;
+            transform: scale(1.05);
+        }
+
+        #hero h2 span {
+            font-style: italic;
+            font-family: initial;
+        }
+
+        section {
+            padding: 80px 20px;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* About Section */
+        #about img {
+            width: 20%;
+            border-radius: 50%;
+            height: 5%;
+            /* margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            clip-path: circle(50% at 50% 50%); */
+        }
+
+        .div h2 {
+            color: hsl(342, 66%, 77%);
+        }
+
+        .skills {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .skills li {
+            list-style: none;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+        }
+
+        /* Projects */
+        .projects {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* h1 {
+            color: hsl(342, 66%, 77%);
+        } */
+
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            width: 250px;
+            transition: 0.4s;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 0 25px rgba(248, 205, 218, 0.8);
+        }
+
+        .card a:hover {
+            color: rgb(78, 75, 75);
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #f8cdda;
+        }
+
+        /* Contact */
+        form {
+            max-width: 400px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            background: rgba(72, 88, 92, 0.705);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        input,
+        textarea {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgb(236, 150, 190);
+            color: #1d2b64;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        .contact-bar {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .contact-bar .box {
+            color: wheat;
+            padding: 1em 2em;
+            display: grid;
+        }
+
+        .contact-bar .box a,
+        i {
+            padding-right: 0.5rem;
+            color: rgb(236, 150, 190);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.6);
+            padding: 30px;
+            text-align: center;
+            font-size: 1.6rem;
+            margin-top: 50px;
+        }
+
+        footer p {
+            color: aliceblue;
+        }
+
+        /* Back to Top Button */
+        #topBtn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgb(236, 150, 190);
+            border: none;
+            padding: 12px 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5em;
+            font-style: bold;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        #topBtn i {
+            transform: scale(1.1);
+            color: white;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>SAMIYA's &nbsp; PORTFOLIO</h1>
+        <nav>
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <h2>Hello, I'm <span style="color:#f8cdda;">Samiya Saleem</span></h2>
+        <p class="typing"></p><br>
+        <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire
+            Me</button>
+    </section>
+
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="img" border-radius="50%">
+            <img src="./WhatsApp Image 2025-03-26 at 02.41.34_abe06133.jpg" alt="Profile Picture"><br>
+        </div>
+        <h2 class="div1" style="color:hsl(342, 66%, 77%) ;">About Me</h2>
+        <p style="max-width:700px; margin:auto; line-height:1.8;">
+            I'm <b>SAMIYA SALEEM</b>, a passionate <b>Frontend Developer</b> with 3+ years of experience in
+            building modern and user-friendly web applications.
+            I love turning ideas into reality using clean code and creative designs.
+            My focus is on creating responsive, interactive, and accessible websites that deliver a smooth user
+            experience. Apart from coding, I enjoy learning about new technologies, contributing to open-source, and
+            writing
+            tutorials to help beginners in web development.
+        </p>
+
+        <h2 style="margin-top:30px; color:hsl(342, 66%, 77%);" class="div">My Core Skills</h2>
+        <ul class="skills">
+            <li>HTML5 & CSS3</li>
+            <li>JavaScript (ES6+)</li>
+            <li>Responsive Design</li>
+            <li>Amazon FBA</li>
+            <li>Graphic Designing</li>
+            <li>Git & GitHub</li>
+        </ul>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h1 style="font-style: oblique; color:hsl(342, 66%, 77%);">My Projects</h1><br>
+        <div class="projects">
+            <div class="card">
+                <h3>HTML Assignments</h3>
+                <p>A Simple Assignments using HTML.</p>
+                <a href="file:///C:/Users/user/Desktop/All%20HTML%20Assi/assignment%204/Ludo%20board/index.html"
+                    target="_blank">
+                    View Project-1</a><br>
+                <a href="file:///C:/Users/user/Desktop/All%20HTML%20Assi/assignment%204/PeriodicTable/index.html"
+                    target="_blank">
+                    View Project-2</a><br>
+            </div>
+
+            <div class="card">
+                <h3>CSS Assignments</h3>
+                <p>A Simple projects using HTML & CSS. </p>
+                <a href="file:///C:/Users/user/Desktop/All%20CSS%20Assi/CSS%20ass-3/index.html" target="_blank">
+                    View Project-1</a><br>
+                <a href="file:///C:/Users/user/Desktop/All%20CSS%20Assi/CSS%20assi-4/charity/index.html"
+                    target="_blank"> View Project-2</a>
+
+            </div>
+            <div class="card">
+                <h3>JS Assignments</h3>
+                <p>A Projects using HTML , CSS & JavaScript.</p>
+                <a href="file:///C:/Users/user/Desktop/All%20CSS%20Assi/CSS%20assi-4/figma/index.html" target="_blank">
+                    View Project-1</a><br>
+                <a href="file:///C:/Users/user/Desktop/All%20CSS%20Assi/CSS%20ass-2/Task-4%20MDN/index.html"
+                    target="_blank">
+                    View Project-2</a>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h1 style="font-style: oblique; color:hsl(342, 66%, 77%) ;">Contact Me</h1><br>
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea rows="4" id="message" placeholder="Your Message"></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+        <p id="formMsg" style="color:rgb(255, 60, 0); font-weight:bold;"></p>
+    </section>
+
+    <div class="contact-bar">
+        <div class="box">
+            <h2>Contact Info</h2><br>
+            <a href="samiyasaleemsaleem9@gmail.com"><i class="fas fa-envelope"></i>&nbsp;Inbox</a>
+            <a href="https://www.linkedin.com/in/samiya-saleem-808646358/" target="_blank"><i
+                    class="fab fa-linkedin"></i>&nbsp;linkedin</a>
+            <a href="https://github.com/SamiyaSaleem00" target="_blank"><i class="fab fa-github"></i>&nbsp;GitHub</a>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 SAMIYA SALEEM | All Rights Reserved</p>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="topBtn"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <script>
+        // Typing Effect
+        const textArray = ["Frontend Developer", "JavaScript Enthusiast", "Tech Learner"];
+        let typingElement = document.querySelector(".typing");
+        let i = 0, j = 0, currentText = "";
+
+        function typeEffect() {
+            if (i < textArray.length) {
+                if (j < textArray[i].length) {
+                    currentText += textArray[i][j];
+                    typingElement.innerHTML = currentText;
+                    j++;
+                    setTimeout(typeEffect, 100);
+                } else {
+                    setTimeout(() => {
+                        currentText = "";
+                        j = 0; i++;
+                        if (i >= textArray.length) i = 0;
+                        typeEffect();
+                    }, 1500);
+                }
+            }
+        }
+        typeEffect();
+
+        // Back to Top Button
+        let topBtn = document.getElementById("topBtn");
+        window.onscroll = function () {
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                topBtn.style.display = "block";
+            } else {
+                topBtn.style.display = "none";
+            }
+        };
+        topBtn.onclick = function () {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        // Form Validation
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let msg = document.getElementById("message").value.trim();
+            let formMsg = document.getElementById("formMsg");
+
+            if (name === "" || email === "" || msg === "") {
+                formMsg.innerText = "⚠️ Please fill out all fields!";
+            } else if (!/^[^ ]+@[^ ]+\.[a-z]{2,3}$/.test(email)) {
+                formMsg.innerText = "⚠️ Please enter a valid email!";
+            } else {
+                formMsg.style.color = "lightgreen";
+                formMsg.innerText = "✅ Message Sent Successfully!";
+                document.getElementById("contactForm").reset();
+            }
+        });
+    </script>
+
+</body>
+
+</html>
